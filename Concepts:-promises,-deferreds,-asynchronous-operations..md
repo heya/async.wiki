@@ -88,17 +88,28 @@ cancelled.
 It is simple to approximate a deferred object with a standard `Promise`:
 
 ```js
-function makeDeferred (executor) {
+function makeDeferred () {
   var resolve, reject,
-      promise = new Promise(function (res, rej) {
-        resolve: res,
-        reject:  rej
+      promise = new Promise(function executor (res, rej) {
+        resolve = res;
+        reject  = rej;
       });
   return {
     resolve: resolve,
     reject:  reject,
     promise: promise
   };
+}
+```
+
+Alternatively a promise can be approximated by a deferred:
+
+```js
+function makePromise (executor) {
+  var deferred = new Deferred();
+  executor(deferred.resolve.bind(deferred), deferred.reject.bind(deferred));
+  return deferred; // assuming this is how we produce a promise
+  // return deferred.promise; // FastDeferred uses this way to produce a promise.
 }
 ```
 
