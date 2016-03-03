@@ -73,7 +73,7 @@ An error constructor, which is used by default to construct cancellation reasons
 
 ## `Deferred.Promise`
 
-A promise constructor. It cannot be used directly. It is exposed so user can do an `instanceof` check.
+A promise constructor. It cannot be used directly. It is exposed so user can do an `instanceof` check. For more information on instances produced by this constructor, see [Deferred.Promise](./async.Deferred.Promise).
 
 ## `Deferred.Wrapper`
 
