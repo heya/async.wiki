@@ -1,6 +1,6 @@
 This module provides a generalized timeout functionality. It can resolve or reject a promise after a given timeout (in milliseconds) with a given value (or a predefined object). It can be instrumented with a deferred or a standard `Promise`.
 
-The module returns a function that takes a single argument: a deferred (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)) or a falsy value for `Promise` &mdash; it will be used to construct internal promises. The function returns a fully instrumented function that takes up to three arguments:
+The module returns a function that takes a single argument: an optional deferred constructor (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)) or a falsy value for `Promise` &mdash; it will be used to construct internal promises. The function returns a fully instrumented function that takes up to three arguments:
 
 * `ms` &mdash; a timeout in milliseconds as a positive number.
 * `uncaught` &mdash; an optional argument described in [Deferred](./async.Deferred) as `catchUnhandled` or `resolve()` and `reject()`.
