@@ -18,4 +18,11 @@ Included algorithms (work across all type of promises):
 * Generic asynchronous loop: [whilst()](./async.whilst).
 * The venerable [when()](./async.when) to adapt any value to generic `then()`-able promises.
 * Module [timeout](./async.timeout) to resolve or reject promises after a timeout.
- 
+
+Included implementations of deferreds (can be used instead or alongside with the standard `Promise`):
+
+* Module [Deferred](./async.Deferred).
+  * Module [Deferred-ext](./async.Deferred-ext), which adds compositions instrumented for `Deferred`.
+* Module [FastDeferred](./async.FastDeferred).
+  * Module [FastDeferred-ext](./async.FastDeferred-ext), which adds compositions instrumented for `FastDeferred`.
+* Differences between them and standard promises are described [here](./Concepts:-differences-between-Promise,-Deferred,-and-FastDeferred).
