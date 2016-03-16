@@ -42,7 +42,7 @@ If operations are based on cancellable promises like [async.Deferred](./async.De
 
 ## Module
 
-The module returns a function that takes one optional argument: a deferred constructor. Realistically it can be `Deferred` or `FastDeferred`. If not specified, [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) is used. The module function returns an object with five properties: `all`, `par`, `any`, `one`, and `race`. Each property is a function described below. `race` and `one` alias the same function.
+The module returns a function that takes one optional argument: a deferred constructor. Realistically it can be `Deferred` or `FastDeferred`. If not specified or falsy, [Promise](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise) is used. The module function returns an object with five properties: `all`, `par`, `any`, `one`, and `race`. Each property is a function described below. `race` and `one` alias the same function.
 
 **Note**: all algorithms may attempt to cancel unneeded promises, if they support cancellation, to indicate that there is no need in their result. Obviously standard Promise does not support such feature, so no cancellation is performed. Progress signals are ignored even if supported by underlying promises.
 
