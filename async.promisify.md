@@ -30,4 +30,4 @@ wrappedAsyncFun(arg1, arg2).then(
 * `resultIsArray` &mdash; an optional Boolean flag on how to treat additional callback arguments:
   * `true` &mdash; return all arguments after the error as an array.
   * `false` &mdash; if we have a single argument after the error, return it as is. Otherwise return an array with the rest of arguments. This is the default.
-* `Deferred` &mdash; what deferred/promise to use internally. It can be either [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred). If not specified (or falsy) the standard `Promise` will be used.
+* `Deferred` &mdash; an optional deferred constructor to use internally for promises. It can be either [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred). If not specified (or falsy) the standard `Promise` will be used.
