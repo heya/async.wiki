@@ -8,7 +8,7 @@ var result = f1(initial).
   then(function (value) { return f5(value); });
 ```
 
-The module returns a function, which takes one argument: a deferred (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)) to be used to construct internal promises. If that argument is falsy, or missing, the standard `Promise` will be used. Module [seq](./async.seq) provides this algorithm instrumented with `Promise`.
+The module returns a function, which takes one argument: an optional deferred constructor (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)) to be used to construct internal promises. If that argument is falsy, or missing, the standard `Promise` will be used. Module [seq](./async.seq) provides this algorithm instrumented with `Promise`.
 
 As a result, a single function is returned, which takes an array of functions. Those functions are chained as described above and an object is returned with following properties:
 
