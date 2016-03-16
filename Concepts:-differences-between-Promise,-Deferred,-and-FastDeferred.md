@@ -86,7 +86,7 @@ With the current Promise API in place most common use cases require "patterns", 
     function cleanUp () { /* ... */ }
 
     var chain1 = promise.then(cleanUp, cleanUp).
-      then(/* ... more chaining ... /*);
+      then(/* ... more chaining ... */);
 
     // did you notice a mistake? we did not return or rethrow any value...
 
