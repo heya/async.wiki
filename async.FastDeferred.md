@@ -1,4 +1,7 @@
-`FastDeferred` is modelled after [async.Deferred](./async.Deferred). It supports the same exact API, and shares the same semantic behavior. But it has one important difference: it doesn't mess with exceptions, it doesn't catch them, and it doesn't convert them automatically to rejected promises. That decision makes them faster, and easier to debug.
+`FastDeferred` is modelled after [async.Deferred](./async.Deferred). It supports the same exact API, and shares the same semantic behavior. But it has two important differences:
+
+1. It doesn't mess with exceptions, it doesn't catch them, and it doesn't convert them automatically to rejected promises. That decision makes them faster, and easier to debug.
+2. It doesn't support the shortcut provided by `Deferred`: if an `undefined` is returned, it means that the previous value should be passed or thrown. Just like with standard `Promise`, user should always return explicitly the value to be passed to the next callback. If `undefined` is returned, it will be passed through.
 
 To demonstrate the difference, let's construct simple pass-through callbacks for a standard promise (or a promise produced by `Deferred`):
 
