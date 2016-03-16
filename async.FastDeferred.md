@@ -36,4 +36,4 @@ promise.catch(
 );
 ```
 
-So it makes it possible to start using `FastDeferred` for development and debugging, then switch to `Deferred` or `Promise`.
+So it makes it possible to start using `FastDeferred` for development and debugging, then switch to `Deferred` or `Promise`, providing that explicit rejections are used to indicate errors consistently throughout the code.
