@@ -99,4 +99,24 @@ With the current Promise API in place most common use cases require "patterns", 
 
 ## `Deferred`
 
+When `Deferred` was designed, following decisions were made:
+
+* No time slices. A callback can be executed in any time, including immediately. This assumption is similar to parallel programming with threads, but without racing conditions, and non-atomic updates to common variables. In general, users should not make assumptions about relative order in which pieces of code are executed, unless those pieces are chained using `then()` &mdash; a reasonable restriction, which is easy to implement.
+  * Running without mandatory time slices makes code fast, and eliminates a delay per chain item inherent in standard-compliant implementations.
+* If a callback returns `undefined` (or had no return at all), pass through the original value, or rethrow an original error.
+* Implement cancellable promises.
+  * `Deferred` can define what to do when it is cancelled.
+  * Promise has `cancel(reason)` method.
+* Implement progress reporting.
+  * `Deferred` has `progress(value)` method.
+  * Promise supports the third argument (`progback`), which can be called periodically until a promise is resolved.
+* Implement `done()` as a performance optimization. `done()` is like `then()`, but returns no value, and indicates an end of chain. Similarly `finalCatch()` is implemented (like `catch()`, but throws no errors).
+* Implement convenience methods:
+  * `thenBoth()` and `doneBoth()`, which can be used for clean up tasks similar to `finally` for exceptions.
+* Detection of uncaught errors is implemented:
+  * `detectUncaught` flag to trigger checks.
+  * `resolve()` and `reject()` support `uncaught` flag as the second optional argument to check if there are any register handlers.
+
+See full details in [Deferred](./async.Deferred), and [Deferred.Promise](./async.Deferred.Promise).
+
 ## `FastDeferred`
