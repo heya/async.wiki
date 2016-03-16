@@ -4,7 +4,7 @@ Following functions are returned:
 
 * `all()` &mdash; similar to standard [`Promise.all()`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise/all). Returns an array of results, or fails with a first failed promise.
   * `par()` &mdash; collects all results into an array, both normal values, and errors. Never fails.
-    * Use case: collect all I/O results regardless of they failed or not.
+    * Use case: collect all I/O results regardless if they failed or not.
     * Use case: wait for all asynchronous operations to finish regardless of their outcome.
   * `seq()` &mdash; run asynchronous operations sequentially one after another.
     * Use case: run operations, which depend on previous asynchronous results.
@@ -37,6 +37,8 @@ par(
   });
 });
 ```
+
+If operations are based on cancellable promises like [async.Deferred](./async.Deferred) or [async.FastDeferred](./async.FastDeferred), the resulting promise can be cancelled, which trigger cancelling all related promises as well. In short, it is possible to cancel in one go all promises that are being composed.
 
 ## Module
 
