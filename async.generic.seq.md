@@ -23,7 +23,7 @@ Note: function in the initial array can return promises or any other values, but
 Simple example with synchronous functions:
 
 ```js
-var seq = require('heya-async/seq`);
+var seq = require('heya-async/seq');
 
 var chain = seq([
   function (value) { return value + 1; },
