@@ -1,4 +1,4 @@
-## Problems with promises
+## Problems with standard promises
 
 At the moment of this writing (2016), promises prove to be an invaluable tool to handle asynchronous operations. Yet they reveal numerous practical problems in this field. The list below applies to the standard promises as well as most existing shims.
 
@@ -33,13 +33,13 @@ Converting exceptions to rejected states require a `try`/`catch` pair, which is 
 
 Missing functionality to support asynchronous functions:
 
-* Our asynchronous code may stop waiting for an asynchronous operation to complete. Use case: user decided to switch to a different page without waiting for a lengthy I/O to show all items on this page, user don't want to finish long processing delegated to a server, and so on. We should be able to cancel such operation, or at the very least to communicate that we are not interested in the result (other clients of the same promise may be still interested in it).
+* Our asynchronous code may stop waiting for an asynchronous operation to complete. Use case: user decided to switch to a different page without waiting for a lengthy I/O to show all items on this page, user doesn't want to finish long processing delegated to a server, and so on. We should be able to cancel such operation to free precious resources, or at the very least to communicate that we are not interested in the result (other clients of the same promise may be still interested in it).
 * Long asynchronous operations are required to provide a feedback on their progress, so user can make informed decisions on waiting vs. canceling. Some experts advise to use a different mechanism for that, e.g., event streams, but doing so has two major drawbacks:
   * We have to recreate a topology already created with promises.
   * It doubles API, and doubles the code. Shipping more code to browser, especially on mobile networks, affects the overall performance negatively, especially clients with cold cache.
   * It may introduce a close coupling between a producer and a consumer of progress events.
 
-### Proliferation of boilerplate
+### Taxing devs: proliferation of boilerplate
 
 With the current Promise API in place most common use cases require "patterns", "boilerplate", which results in cut-n-paste "techniques", mistakes by omission, and so on.
 
@@ -78,8 +78,24 @@ With the current Promise API in place most common use cases require "patterns", 
       // instead we land here, and value is undefined!
     }).catch(/* ... more chaining ... */);
     ```
-  * Rethrowing is expensive, and may prohibit JIT optimization, yet it is a common "pattern".
-  * `then()` and `catch()` are to mimic `try`/`catch` blocks. Where is `finally`? The frequent use case is to release resources after an asynchronous operation is finished, or do some other necessary actions (cleanup, notify a user, and so on).
+  * Rethrowing is expensive, and may prohibit JIT optimizations, yet it is a common "pattern".
+  * `then()` and `catch()` are to mimic `try`/`catch` blocks. But where is `finally`? The frequent use case is to release resources after an asynchronous operation is finished, or do some other necessary actions (clean up related resources, notify a user, and so on). Typically it doesn't matter what value was returned, or how an operation finished: normally, or with errors.
+    ```js
+    // implementing "finally"
+
+    function cleanUp () { /* ... */ }
+
+    var chain1 = promise.then(cleanUp, cleanUp).
+      then(/* ... more chaining ... /*);
+
+    // did you notice a mistake? we did not return or rethrow any value...
+
+    // implementing "finally": the "right" way
+    var chain2 = promise.then(
+      function (value) { cleanUp(); return value; },
+      function (error) { cleanUp(); throw error; }
+    ).then(/* ... more chaining ... */);
+    ```
 
 ## `Deferred`
 
