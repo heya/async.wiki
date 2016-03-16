@@ -3,7 +3,7 @@ A function that adapts any value to a promise. It detects foreign promises (`the
 It takes up to two arguments:
 
 * `value` &mdash; a value to adapt.
-* `Deferred` &mdash; an optional deferred (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)), or a falsy value to use the standard `Promise`.
+* `Deferred` &mdash; an optional constructor of deferred (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)), or a falsy value to use the standard `Promise`.
 
 Example:
 
