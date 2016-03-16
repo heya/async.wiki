@@ -1,4 +1,4 @@
-This module returns [async.Deferred](./async.Deferred) adding algorithms from [async.generic.compositions](./async.generic.compositions) as constructor properties instrumented to use `Deferred`:
+Module `Deferred-ext` returns [async.Deferred](./async.Deferred) adding algorithms from [async.generic.compositions](./async.generic.compositions) as constructor properties instrumented to use `Deferred`:
 
 * `Deferred.all()`
 * `Deferred.par()`
