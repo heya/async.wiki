@@ -125,11 +125,12 @@ See full details in [Deferred](./async.Deferred), and [Deferred.Promise](./async
 
 Conceptual differences with `Deferred`:
 
+* While `Deferred` interprets a return of `undefined` as "return the original value" or "rethrow an original error", `FastDeferred` implements the same algorithm as `Promise`: if `undefined` is returned, it is propagated.
+  * While it reintroduces an opportunity for user mistakes, it makes callbacks completely compatible with standard promises.
 * No automatic conversion of thrown errors into rejected promises, while in callbacks.
   * If a callback has to reject a promise, it should return an explicitly rejected promise: `FastDeferred.reject(error)`.
   * Callback written in such manner is completely compatible with standard promises.
   * This design decision helps to debug accidental exceptions in an asynchronous code, and allows for full JIT optimizations.
-* While `Deferred` interprets a return of `undefined` as "return the original value" or "rethrow an original error", `FastDeferred` implements the same algorithm as `Promise`: if `undefined` is returned, it is propagated. While it reintroduces an opportunity for user mistakes, it makes callbacks completely compatible with standard promises.
-* `Deferred` is based on its promise, so some promises may have an additional API, which allows to resolve them independently. `FastDeferred` has a related promise as a separate object separating a resolution API from a handler chain.
+* `Deferred` is based on its promise, so some promises may have an additional API, which allows to resolve them independently. While generally it proved not to be a problem, `FastDeferred` has a related promise as a stand-alone object separating completely a resolution API from a handler chain.
 
 See full details in [FastDeferred](./async.FastDeferred).
