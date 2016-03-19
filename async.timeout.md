@@ -1,36 +1,69 @@
-This module provides a generalized timeout functionality. It can resolve or reject a promise after a given timeout (in milliseconds) with a given value (or a predefined object). It can be instrumented with a deferred or a standard `Promise`.
+This module provides a generalized timeout functionality. It can resolve or reject a promise after a given timeout (in milliseconds). It can be instrumented to use internally a deferred or a standard `Promise`.
 
-The module returns a function that takes a single argument: an optional deferred constructor (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)) or a falsy value for `Promise` &mdash; it will be used to construct internal promises. The function returns a fully instrumented function that takes up to three arguments:
+The module returns a function with following properties:
 
-* `ms` &mdash; a timeout in milliseconds as a positive number.
-* `uncaught` &mdash; an optional argument described in [Deferred](./async.Deferred) as `catchUnhandled` or `resolve()` and `reject()`.
-* `resolveTo` &mdash; an optional value to use to resolve/reject a promise. If it is not specified, or `undefined`, `TimeoutError` object will be constructed, and used for this purpose. Its property `timeout` will be set to `ms` value.
+## `timeout.resolve(ms, Deferred)`
 
-When this function is invoked, the promise returned by it will be rejected after a timeout.
+This function takes two arguments:
 
-The function defined two properties for convenience:
+* `ms` &mdash; a timeout in milliseconds as a natural number.
+* `Deferred` &mdash; an optional deferred constructor (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)) or a falsy value for `Promise` &mdash; it will be used to construct internal promises.
 
-* `resolve()` &mdash; a function to return a promise, which will be resolved after a timeout.
-* `reject()` &mdash; a function to return a promise, which will be rejected after a timeout. Essentially it is the same as the main function.
+It returns a promise, which will be resolved after `ms` milliseconds with value `ms`. If a cancellable deferred is used, this operation can be safely cancelled.
 
-These two functions have the same interface as the main function.
+## `timeout.reject(ms, Deferred)`
 
-Example:
+This function takes the same arguments as `timeout.resolve()` described above.
+
+It returns a promise, which will be rejected after `ms` milliseconds with value `new (timeout.Timeout)(ms)`. If a cancellable deferred is used, this operation can be safely cancelled.
+
+## `timeout.Timeout`
+
+A constructor that is used to create error instances for rejected promises. Those instances have one property `timeout`, which is set to a number of milliseconds used to reject a promise. It is exposed mostly to use with `instanceof` operator.
+
+## `timeout(Deferred)`
+
+When the main function is called with a single argument:
+
+* `Deferred` &mdash; an optional deferred constructor (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)) or a falsy value for `Promise` &mdash; it will be used to construct internal promises.
+
+It returns an object with following properties:
+
+* `resolve(ms)` &mdash; like `timeout.resolve(ms)`, but without the second argument, which was already specified.
+* `reject(ms)` &mdash; like `timeout.reject(ms)`, but without the second argument, which was already specified.
+* `Timeout` &mdash; like `timeout.Timeout`.
+
+## Examples
+
+Restrict an asynchronous operation with a timeout using the standard `Promise`:
 
 ```js
-// restrict an asynchronous operation with a timeout
+var timeout = require('heya-async/timeout');
 
-var timeout = require('heya-async/timeout')();
-
-var promise = asyncFun();
-
-Promise.race([promise, timeout(100)]).
+Promise.race([asyncFun(), timeout.reject(100)]).
   then(function (value) { console.log('Success:', value); return value; }).
   catch(function (error) {
-    if (typeof error == 'object' && typeof error.timeout == 'number') {
+    if (error instanceof timeout.Timeout) {
       console.log('Timeout after', error.timeout, 'milliseconds');
     } else {
       console.log('Failure:', error);
     }
   });
+```
+
+Create and cancel timeout using [FastDeferred](./async.FastDeferred):
+
+```js
+var FastDeferred = require('heya-async/FastDeferred');
+
+var timeout = require('heya-async/timeout');
+
+var promise = timeout(FastDeferred).resolve(1000);
+promise.done(function (ms) {
+  console.log('Delayed by', ms, 'milliseconds.');
+});
+
+// ...
+
+promise.cancel();
 ```
