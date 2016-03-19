@@ -12,8 +12,8 @@ To get more information on underlying concepts:
 Included algorithms (work across all type of promises):
 
 * [Compositions: all(), par(), any(), one(), race()](./Main-algorithms).
-* Generic sequential execution of asynchronous operations: [seq()](./async.seq).
-* Generic asynchronous loop: [whilst()](./async.whilst).
+* Generalized sequential execution of asynchronous operations: [seq()](./async.seq).
+* Generalized asynchronous loop: [whilst()](./async.whilst).
 * The venerable [when()](./async.when) to adapt any value to generic `then()`-able promises.
 * Module [timeout](./async.timeout) to resolve or reject promises after a timeout.
 
