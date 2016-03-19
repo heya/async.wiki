@@ -8,33 +8,44 @@ var result = f1(initial).
   then(function (value) { return f5(value); });
 ```
 
-The module returns a function, which takes one argument: an optional deferred constructor (realistically [Deferred](./async.Deferred) or [FastDeferred](./async.FastDeferred)) to be used to construct internal promises. If that argument is falsy, or missing, the standard `Promise` will be used. Module [seq](./async.seq) provides this algorithm instrumented with `Promise`.
+The module returns a single function `seq()`.
 
-As a result, a single function is returned, which takes an array of functions. Those functions are chained as described above and an object is returned with following properties:
+## `seq()`
 
-* `resolve()` &mdash; a function, which starts the whole chain, by calling the very first function with its argument.
-* `reject()` &mdash; a function, which fails the whole chain.
-* `progress()` &mdash; a function, or a falsy value, to pass through progress values, if an underlying promise supports them.
-* `begin` &mdash; a promise that starts the chain.
-* `end` &mdash; a promise at the end of the chain. It is used to add more processing after the chain has finished executing.
+```
+var promise = seq(f1, ... , fN);
+```
+
+or
+
+```
+var promise = seq([f1, ..., fN], Deferred);
+```
+
+The first version assumes that internally the standard `Promise` is used. The second version takes an array, and an optional `Deferred` argument to specify what to use internally (usually [async.Deferred](./async.Deferred) or [async.FastDeferred](./async.FastDeferred)). To make working with it simple, it is added to extended modules [async.Deferred-ext](./async.Deferred-ext) and [async.FastDeferred-ext](./async.FastDeferred-ext).
+
+Conceptually `seq()` takes an array of asynchronous or regular functions (asynchronous functions are functions that return promises). Those functions takes one argument, and return a value (usually a promise). They are chained as described above and an initialization function is returned, which takes a single argument: an initial value to start the sequence, and returns a promise.
 
 Note: function in the initial array can return promises or any other values, but the whole value of chaining is in handling asynchronous functions returning promises.
 
 Simple example with synchronous functions:
 
 ```js
-var Deferred = require('heya-async/Deferred');
-var genSeq = require('heya-async/generic/seq');
+var seq = require('heya-async/seq');
 
-var seq = genSeq(Deferred);
-
-var chain = seq([
+var chain = seq(
   function (value) { return value + 1; },
   function (value) { return 2 * value; },
   function (value) { return value / 10; }
-]);
+);
 
-chain.end.then(
-  function (value) { console.log('Should be 5:', value); return value; });
-chain.resolve(24); // start the chain
+chain(24).then(function (value) {
+  console.log('Should be 5:', value);
+  return value;
+});
+
+chain(14).then(function (value) {
+  console.log('Should be 3:', value);
+  return value;
+});
 ```
