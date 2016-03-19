@@ -10,5 +10,7 @@ Example:
 ```js
 var when = require('heya-async/when');
 
-when(3).then(function (value) { console.log('Is it 3? Yes:', value); return value; });
+when(3).then(function (value) {
+  console.log('Is it 3? Yes:', value); return value;
+});
 ```
