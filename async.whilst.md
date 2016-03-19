@@ -6,16 +6,22 @@ This modules provides a functionality of a generalized asynchronous loop. It tak
 
 It returns a function that takes one argument (an arbitrary value) to start an asynchronous loop, and returns a promise.
 
-Example:
+Example (with synchronous functions for simplicity):
 
 ```js
 var whilst = require('heya-async/whilst');
 
+// calculate a factorial
 var loop = whilst(
-  /* pred */ function (tuple) { return tuple[0] < 6; },
-  /* body */ function (tuple) { return [tuple[0] + 1, tuple[1] * tuple[0]]; });
+  function (tuple) { // pred
+    return tuple[0] > 0;
+  },
+  function (tuple) { // body
+    return [tuple[0] - 1, tuple[1] * tuple[0]];
+  }
+);
 
-loop([1, 1]).then(function (tuple) {
+loop([6, 1]).then(function (tuple) {
   console.log(tuple[0] + '! = ' + tuple[1]); return tuple;
 });
 ```
