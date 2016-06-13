@@ -13,13 +13,15 @@ The module returns a single function `seq()`.
 ## `seq()`
 
 ```
-var promise = seq(f1, ... , fN);
+var f = seq(f1, ... , fN);
+var promise = f(init);
 ```
 
 or
 
 ```
-var promise = seq([f1, ..., fN], Deferred);
+var f = seq([f1, ..., fN], Deferred);
+var promise = f(init);
 ```
 
 The first version assumes that internally the standard `Promise` is used. The second version takes an array, and an optional `Deferred` argument to specify what to use internally (usually [async.Deferred](./async.Deferred) or [async.FastDeferred](./async.FastDeferred)). To make working with it simple, it is added to extended modules [async.Deferred-ext](./async.Deferred-ext) and [async.FastDeferred-ext](./async.FastDeferred-ext).
