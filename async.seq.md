@@ -12,14 +12,14 @@ The module returns a single function `seq()`.
 
 ## `seq()`
 
-```
+```js
 var f = seq(f1, ... , fN);
 var promise = f(init);
 ```
 
 or
 
-```
+```js
 var f = seq([f1, ..., fN], Deferred);
 var promise = f(init);
 ```
