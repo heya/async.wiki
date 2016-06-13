@@ -14,7 +14,7 @@ Additionally `all()` and `race()` are copied to `FastDeferred.Wrapper`:
 * `FastDeferred.Wrapper.all()`
 * `FastDeferred.Wrapper.race()`
 
-Just like their generic counterparts, all functions can accept arguments in the following form, yet continue to use `Deferred`:
+Just like their generic counterparts, all functions can accept arguments in the following form, yet continue to use `FastDeferred`:
 
 ```js
 var promise = FastDeferred.all(val1, ... valN);
