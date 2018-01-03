@@ -8,6 +8,7 @@ Standard promises defined by ES6, yet not implemented across all popular platfor
 
 * Only latest versions of node.js support promises.
 * Most browsers do not support promises yet.
+  * Note (2018): almost all browsers support promises now. Out of major browsers only IE11 does not support promises. It is end-of-life is in 2023.
 
 ### Delays by design
 
@@ -33,11 +34,12 @@ Converting exceptions to rejected states require a `try`/`catch` pair, which is 
 
 Missing functionality to support asynchronous functions:
 
-* Our asynchronous code may stop waiting for an asynchronous operation to complete. Use case: user decided to switch to a different page without waiting for a lengthy I/O to show all items on this page, user doesn't want to finish long processing delegated to a server, and so on. We should be able to cancel such operation to free precious resources, or at the very least to communicate that we are not interested in the result (other clients of the same promise may be still interested in it).
-* Long asynchronous operations are required to provide a feedback on their progress, so user can make informed decisions on waiting vs. canceling. Some experts advise to use a different mechanism for that, e.g., event streams, but doing so has two major drawbacks:
+* **Cancellation.** Our asynchronous code may stop waiting for an asynchronous operation to complete. Use case: user decided to switch to a different page without waiting for a lengthy I/O to show all items on this page, user doesn't want to finish long processing delegated to a server, and so on. We should be able to cancel such operation to free precious resources, or at the very least to communicate that we are not interested in the result (other clients of the same promise may be still interested in it).
+* **Progress reports.** Long asynchronous operations are required to provide a feedback on their progress, so user can make informed decisions on waiting vs. canceling. Some experts advise to use a different mechanism for that, e.g., event streams, but doing so has two major drawbacks:
   * We have to recreate a topology already created with promises.
   * It doubles API, and doubles the code. Shipping more code to browser, especially on mobile networks, affects the overall performance negatively, especially clients with cold cache.
   * It may introduce a close coupling between a producer and a consumer of progress events.
+* **Laziness.** Sometimes we don't want to start an operation, if there are no listeners. It echoes the cancellation requirement: if all listeners dropped out, we may want to cancel an operation, the same way we may not even start an operation, if no listeners are interested in it. Current promises are "eager", but sometimes we may want "lazy" promises, which perform the underlying operation only when truly needed.
 
 ### Taxing devs: proliferation of boilerplate
 
